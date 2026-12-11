@@ -63,7 +63,6 @@ services:
   - type: web
     name: aegis-proctor-frontend
     runtime: static
-    region: oregon
     buildCommand: cd frontend && npm ci && npm run build
     staticPublishPath: frontend/dist
     
@@ -94,6 +93,5 @@ databases:
   - name: aegis-proctor-db
     databaseName: aegisproctor
     plan: starter
-    region: oregon
     # Note: Render provides PostgreSQL. For MySQL, provision externally (Aiven, PlanetScale, etc.)
     # and set DATABASE_URL in backend service envVars
