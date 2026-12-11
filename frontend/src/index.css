@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0B0F19;
+  --color-darkCard: #131A26;
+  --color-darkBorder: #1E293B;
+  --color-brandBlue: #2563EB;
+  --color-brandPurple: #7C3AED;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply transition-colors duration-300 antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brandBlue/30 rounded-full hover:bg-brandPurple/60 transition-colors;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass {
+  background: rgba(19, 26, 38, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glowing card borders */
+.glow-card {
+  position: relative;
+}
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.15;
+  transition: opacity 0.3s ease;
+}
+.glow-card:hover::after {
+  opacity: 0.4;
+}
+
+/* Gradient Background Animation */
+.gradient-bg {
+  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #0b0f19);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+.gradient-bg-light {
+  background: linear-gradient(-45deg, #f1f5f9, #e2e8f0, #fae8ff, #eff6ff);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
